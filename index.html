@@ -21,7 +21,7 @@
 <body>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="subtitle">StoreDoctor – SEO, Speed & CRO Checker<br>Last updated: March 17, 2026</p>
+    <p class="subtitle">StoreDoctor – SEO, Speed & CRO Checker<br>Last updated: May 6, 2026</p>
 
     <h2>1. Introduction</h2>
     <p>StoreDoctor ("we", "our", "the app") is a Shopify application that scans publicly accessible store pages to identify SEO, performance, accessibility, and conversion issues. This privacy policy explains what data we collect and how we use it.</p>
@@ -49,22 +49,25 @@
       <li>To perform health check scans on the URLs you provide</li>
       <li>To display scan results and recommendations within the app</li>
       <li>To store scan history so you can track your store's health over time</li>
-      <li>To improve the accuracy and coverage of our scanning engine</li>
+      <li>To debug and improve the scanning engine in aggregate (we never share an individual store's scan results with anyone outside the StoreDoctor operations team)</li>
     </ul>
 
     <h2>5. Data Storage & Security</h2>
-    <p>Scan results are stored in a database associated with your Shopify store installation. Data is transmitted over HTTPS. We do not sell, share, or transfer your data to third parties.</p>
+    <p>Scan results are stored in a Postgres database associated with your Shopify store installation. Data is transmitted over HTTPS. We do not sell scan data to third parties. Sub-processors used to operate the scan are listed in section 6.</p>
 
-    <h2>6. Third-Party Services</h2>
-    <p>StoreDoctor uses the following third-party services during scans:</p>
+    <h2>6. Third-Party Services (Sub-processors)</h2>
+    <p>StoreDoctor uses the following third-party services to operate the scan:</p>
     <ul>
-      <li><strong>Google Lighthouse</strong> — for performance, accessibility, and SEO auditing (runs locally, no data sent to Google)</li>
-      <li><strong>axe-core</strong> — for accessibility testing (runs locally)</li>
+      <li><strong>Browserless.io</strong> — provides the remote headless Chromium browser that loads each scanned URL and runs accessibility checks. Browserless receives the URL you submit and the rendered page content for that URL during the scan; it does not receive Shopify session tokens or your scan history. Browserless's privacy policy: <a href="https://www.browserless.io/privacy-policy" target="_blank" rel="noopener">browserless.io/privacy-policy</a>.</li>
+      <li><strong>Vercel</strong> — hosts the StoreDoctor application and database connections.</li>
+      <li><strong>Upstash</strong> — provides rate-limit storage (Redis); stores per-shop request counters, no scan data.</li>
+      <li><strong>Sentry</strong> — receives application error reports for diagnostics; may incidentally receive a scanned URL if it appears in an error trace, but never scan results or Shopify tokens.</li>
+      <li><strong>axe-core</strong> — accessibility testing library, runs inside the Browserless browser session, does not phone home.</li>
+      <li><strong>Google Lighthouse</strong> — performance and SEO auditing library, runs inside the Browserless browser session, does not phone home.</li>
     </ul>
-    <p>No scan data is sent to external services. All analysis is performed on our servers.</p>
 
     <h2>7. Data Retention</h2>
-    <p>Scan history is retained for as long as the app is installed. When you uninstall StoreDoctor, all associated scan data is deleted within 30 days.</p>
+    <p>Scan history is retained for as long as the app is installed. When you uninstall StoreDoctor, all associated scan data and session records are deleted automatically within minutes via the Shopify <code>app/uninstalled</code> webhook. Shopify's <code>shop/redact</code> webhook (delivered ~48 hours after uninstall) triggers a second confirming wipe of any residual rows.</p>
 
     <h2>8. Your Rights</h2>
     <p>You can:</p>
